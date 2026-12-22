@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Val Geisler | Strategy + Stack Alignment</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Annual growth strategy and tech partner alignment for lean ecommerce teams.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper:  #f4efe6;
+      --paper-2:#ebe4d7;
+      --ink:    #1d1b18;
+      --muted:  rgba(29,27,24,0.62);
+      --rule:   rgba(29,27,24,0.18);
+      --accent: #27412f;   /* deep green */
+      --clay:   #a9583a;   /* small highlights only */
+      --serif:  'Instrument Serif', Georgia, serif;
+      --sans:   'Hanken Grotesk', system-ui, sans-serif;
+      --wrap:   1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    strong { font-weight: 600; }
+    em { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 2.5rem; }
+    section { padding: 7rem 0; }
+    .rule { border: 0; border-top: 1px solid var(--rule); }
+
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .display {
+      font-family: var(--serif); font-weight: 400; line-height: 0.95; letter-spacing: -0.01em;
+    }
+
+    .btn {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; text-decoration: none; padding: 1.05rem 2rem;
+      background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+      transition: background .2s, color .2s;
+    }
+    .btn:hover { background: transparent; color: var(--ink); }
+    .btn-light { background: var(--paper); color: var(--accent); border-color: var(--paper); }
+    .btn-light:hover { background: transparent; color: var(--paper); }
+
+    .link-arrow {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(244,239,230,0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+    .wordmark { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; letter-spacing: -0.01em; }
+    .wordmark em { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.25rem; align-items: center; }
+    .nav-links a:not(.link-arrow) {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; color: var(--muted); transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    #hero { padding: 5rem 0 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 3rem; align-items: end; }
+    .hero h1 { font-size: clamp(4rem, 10vw, 9.5rem); padding-bottom: 0.25em; }
+    .hero h1 em { color: var(--accent); }
+    .hero-photo { align-self: end; }
+    .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; display: block; }
+    .photo-band { margin: 0; }
+    .photo-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 40%; display: block; }
+    .hero-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--ink); margin-top: 0; }
+    .hero-sub p { font-size: 1.2rem; line-height: 1.55; }
+    .hero-sub .lead { font-family: var(--serif); font-size: 1.85rem; line-height: 1.2; }
+    .hero-cta { margin-top: 1.75rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+
+    /* Statement */
+    .statement { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.15; max-width: 22ch; }
+    .statement em { color: var(--accent); }
+    .statement-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: start; }
+    .statement-body p { font-size: 1.1rem; margin-bottom: 1.1rem; color: var(--muted); }
+    .statement-body p strong { color: var(--ink); }
+
+    /* Numbered list */
+    .numbered { margin-top: 4.5rem; border-top: 1px solid var(--ink); }
+    .num-row {
+      display: grid; grid-template-columns: 90px 1fr 1.1fr; gap: 2.5rem;
+      padding: 2.5rem 0; border-bottom: 1px solid var(--rule); align-items: baseline;
+    }
+    .num { font-family: var(--serif); font-size: 1.5rem; color: var(--clay); }
+    .num-title { font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; }
+    .num-body { color: var(--muted); font-size: 1.02rem; }
+    .num-tag { display: block; margin-bottom: 0.6rem; }
+
+    /* Band */
+    .band { background: var(--accent); color: var(--paper); padding: 6rem 0; }
+    .band .eyebrow { color: rgba(244,239,230,0.65); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2.5rem; border-top: 1px solid rgba(244,239,230,0.3); }
+    .stat { padding: 2rem 1.5rem 0 0; }
+    .stat + .stat { padding-left: 1.5rem; border-left: 1px solid rgba(244,239,230,0.3); }
+    .stat-n { font-family: var(--serif); font-size: clamp(3.2rem, 5.5vw, 5rem); line-height: 1; display: block; margin-bottom: 0.75rem; }
+    .stat-l { font-size: 0.92rem; color: rgba(244,239,230,0.78); line-height: 1.5; }
+    .band-note { font-family: var(--serif); font-style: italic; font-size: 1.6rem; margin-top: 3.5rem; max-width: 34ch; line-height: 1.3; }
+    .logos { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(244,239,230,0.3); display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; align-items: baseline; }
+    .logos span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(244,239,230,0.85); }
+    .logos .eyebrow { margin-right: 1rem; }
+
+    /* Columns */
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3.5rem; }
+    .section-head h2 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); max-width: 16ch; }
+    .section-head h2 em { color: var(--accent); }
+    .section-head p { max-width: 34ch; color: var(--muted); }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+    .col { padding: 2.25rem 2rem 0 0; }
+    .col + .col { padding-left: 2rem; border-left: 1px solid var(--rule); }
+    .col h3 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; line-height: 1.1; margin: 0.75rem 0 1rem; }
+    .col p { color: var(--muted); font-size: 1rem; }
+    .after { margin-top: 3.5rem; font-size: 1.2rem; max-width: 52ch; }
+
+    /* Seats */
+    .seats-alt { background: var(--paper-2); }
+    .seat-word { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.2rem); line-height: 1; margin: 0.5rem 0 1.25rem; }
+    .seat-word em { color: var(--accent); }
+
+    /* Offer */
+    .offer-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5rem; }
+    .offer-side { position: sticky; top: 110px; align-self: start; }
+    .offer-side h2 { font-size: clamp(3.2rem, 6.5vw, 6rem); margin: 1rem 0 1.5rem; }
+    .offer-side h2 em { color: var(--accent); }
+    .offer-side p { color: var(--muted); font-size: 1.08rem; max-width: 30ch; }
+    .part { border-top: 1px solid var(--ink); padding: 2.25rem 0 3.5rem; }
+    .part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .part h3 { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1.05; margin: 0.6rem 0 1rem; }
+    .part-intro { font-size: 1.12rem; color: var(--muted); margin-bottom: 2rem; max-width: 52ch; }
+    .items { list-style: none; border-top: 1px solid var(--rule); }
+    .items li { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); font-size: 0.98rem; color: var(--muted); }
+    .items li strong { color: var(--ink); font-weight: 600; }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; }
+    .t-step { padding-right: 1.25rem; }
+    .t-step + .t-step { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+    .t-step .eyebrow { color: var(--clay); display: block; margin-bottom: 0.4rem; }
+    .t-step p { font-size: 0.92rem; color: var(--muted); }
+    .fine { font-size: 0.95rem; color: var(--muted); margin-top: 1.75rem; }
+    .fine strong { color: var(--ink); }
+
+    /* Partners */
+    .pull { font-family: var(--serif); font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1.15; max-width: 26ch; }
+    .pull em { color: var(--accent); }
+    .partners-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: end; border-top: 1px solid var(--ink); padding-top: 2.5rem; }
+    .partners-grid p { color: var(--muted); margin-bottom: 1rem; }
+    .partners-grid p strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 5rem; }
+    .faq-grid h2 { font-size: clamp(3rem, 5.5vw, 4.8rem); margin-top: 1rem; }
+    .faq { border-top: 1px solid var(--ink); }
+    details { border-bottom: 1px solid var(--rule); }
+    summary {
+      list-style: none; cursor: pointer; padding: 1.5rem 0; display: flex; justify-content: space-between; gap: 1.5rem;
+      font-family: var(--serif); font-size: 1.55rem; line-height: 1.2;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .plus { font-family: var(--sans); font-weight: 300; font-size: 1.5rem; line-height: 1; color: var(--accent); transition: transform .25s; }
+    details[open] summary .plus { transform: rotate(45deg); }
+    details p { padding: 0 3rem 1.75rem 0; color: var(--muted); }
+
+    /* CTA */
+    .cta { background: var(--accent); color: var(--paper); text-align: center; padding: 8rem 0; }
+    .cta h2 { font-size: clamp(3rem, 7vw, 6.2rem); max-width: 16ch; margin: 1.25rem auto 2.5rem; }
+    .cta .eyebrow { color: rgba(244,239,230,0.65); }
+    .cta-sub { margin-top: 1.25rem; font-size: 0.9rem; color: rgba(244,239,230,0.7); }
+
+    footer { padding: 2rem 0; }
+    .foot { display: flex; justify-content: space-between; align-items: center; }
+    .foot .wordmark { font-size: 1.25rem; }
+    .foot-links { display: flex; gap: 2rem; }
+    .foot-links a { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      section { padding: 5rem 0; }
+      .hero-grid, .hero-sub, .statement-grid, .offer-grid, .faq-grid, .partners-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-photo { max-width: 320px; }
+      .photo-band img { aspect-ratio: 4 / 3; }
+      .num-row { grid-template-columns: 50px 1fr; }
+      .num-body { grid-column: 2; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .cols { grid-template-columns: 1fr; }
+      .col, .col + .col { padding: 2rem 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+      .section-head { flex-direction: column; align-items: start; }
+      .offer-side { position: static; }
+      .items li { grid-template-columns: 1fr; gap: 0.25rem; }
+      .timeline { grid-template-columns: 1fr; gap: 1rem; }
+      .t-step + .t-step { padding-left: 0; border-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 1.25rem; }
+      .nav-links a:not(.link-arrow) { display: none; }
+      .stats { grid-template-columns: 1fr; }
+      .stat + .stat { border-left: 0; padding-left: 0; }
+      .foot { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="/" class="wordmark">Val <em>Geisler</em></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://www.linkedin.com/in/lovevalgeisler" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#talk" class="link-arrow">Work with me →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 1.5rem;">Strategy + Stack Alignment for Ecommerce</p>
+        <h1 class="display">One plan.<br><em>Every partner.</em></h1>
+      </div>
+      <div class="hero-photo">
+        <img src="/aligned/val-hero.jpg" alt="Val Geisler">
+      </div>
+    </div>
+    <div class="hero-sub">
+      <p class="lead">You're paying for a stack of platforms and a roster of partners. Each one runs a strategy for its own lane. <em>Nobody handed them yours.</em></p>
+      <div>
+        <p>I build your annual growth strategy, then work directly with your tech partners so every platform you pay for is working toward the same goals you are.</p>
+        <div class="hero-cta">
+          <a href="#talk" class="btn">Start a conversation</a>
+          <a href="#how" class="link-arrow">How it works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- THE GAP -->
+<section id="gap" style="padding-top: 5rem;">
+  <div class="wrap">
+    <div class="statement-grid">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 1.25rem;">The gap</p>
+        <p class="statement">Lean teams can run big businesses. <em>Somebody still has to steer.</em></p>
+      </div>
+      <div class="statement-body">
+        <p>Ecommerce teams are running with one person for every few million in revenue, backed by platforms and partners handling everything the team doesn't have hours for.</p>
+        <p>That setup can work well. <strong>On most lean teams, nobody has the time to make sure it does.</strong></p>
+      </div>
+    </div>
+
+    <div class="numbered">
+      <div class="num-row">
+        <span class="num">01</span>
+        <div><span class="eyebrow num-tag">Partners</span><p class="num-title">Every partner has a plan. None of them is yours.</p></div>
+        <p class="num-body">Your ESP, your subscription app, your CRO tool, your dev shop. Each one built a strategy from a kickoff call and what they can see in their own dashboard. They're doing good work in their lane. Nobody's checking whether the lanes add up.</p>
+      </div>
+      <div class="num-row">
+        <span class="num">02</span>
+        <div><span class="eyebrow num-tag">Stack</span><p class="num-title">You're paying for features you've never turned on.</p></div>
+        <p class="num-body">Stacks grow one urgent decision at a time. A year later you have overlapping tools, features nobody set up, and contracts that renewed before anyone asked whether they were earning their keep.</p>
+      </div>
+      <div class="num-row">
+        <span class="num">03</span>
+        <div><span class="eyebrow num-tag">Decisions</span><p class="num-title">New tools get bought before anyone asks if they fit.</p></div>
+        <p class="num-body">A demo goes well. A competitor is using it. Without a plan to check against, every new platform is a guess, and each one adds another strategy to keep in sync.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAND -->
+<div class="band">
+  <div class="wrap">
+    <p class="eyebrow">Track record</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-n">25%</span><span class="stat-l">of company revenue driven by lifecycle email</span></div>
+      <div class="stat"><span class="stat-n">13%</span><span class="stat-l">churn reduced with a single lifecycle flow</span></div>
+      <div class="stat"><span class="stat-n">97%</span><span class="stat-l">NRR through customer-led retention strategy</span></div>
+      <div class="stat"><span class="stat-n">10+</span><span class="stat-l">years across ecommerce software, brand, and agency</span></div>
+    </div>
+    <p class="band-note">None of those came from a better tool. They came from getting clear on what the business needed first, then making the tools serve that.</p>
+    <div class="logos">
+      <span class="eyebrow">Experience</span>
+      <span>ByHeart</span><span>Klaviyo</span><span>Digioh</span><span>Kit</span><span>Privy</span><span>CXL</span><span>Autobooks</span><span>Simplero</span><span>Acuity</span>
+    </div>
+  </div>
+</div>
+
+<!-- ALTERNATIVES -->
+<section id="alternatives">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">Three ways brands try to <em>solve this.</em></h2>
+      <p>Each one gets you part of the way.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <span class="eyebrow">Six good plans</span>
+        <h3>Ask each partner for a strategy</h3>
+        <p>Every partner will give you a smart plan for what they own. You end up with six good strategies that were never built to work together, and you become the person stitching them into one.</p>
+      </div>
+      <div class="col">
+        <span class="eyebrow">A big hire</span>
+        <h3>Hire a VP of Ecommerce</h3>
+        <p>The right senior hire is worth it eventually. But it's a months-long search and a full-time salary, and they still walk in needing a plan and a clear read on what the stack is doing.</p>
+      </div>
+      <div class="col">
+        <span class="eyebrow">Plan in January</span>
+        <h3>Build the plan yourself</h3>
+        <p>You set goals at the start of the year. Then the year happens. The plan lives in a deck, partners never see it, and by Q2 everyone is back to running their own playbook.</p>
+      </div>
+    </div>
+    <p class="after"><strong>I hold the plan and keep every partner working from it.</strong> You get senior strategy without a full-time hire, and your partners get the context they've been missing.</p>
+  </div>
+</section>
+
+<!-- PHOTO -->
+<figure class="photo-band">
+  <img src="/aligned/val-desk.jpg" alt="Val Geisler working at her desk">
+</figure>
+
+<!-- SEATS -->
+<section class="seats-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">Most consultants have sat in one seat. <em>I've sat in all three.</em></h2>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <span class="eyebrow">Software side</span>
+        <p class="seat-word">Platforms.</p>
+        <p>At Klaviyo and Digioh, I saw how the tools get built, sold, and supported, and where brands leave value sitting unused in the account.</p>
+      </div>
+      <div class="col">
+        <span class="eyebrow">Brand side</span>
+        <p class="seat-word">Needs.</p>
+        <p>At ByHeart, I led retention in-house and managed the partner relationships myself. I know what it's like to be the client trying to get everyone moving in one direction.</p>
+      </div>
+      <div class="col">
+        <span class="eyebrow">Agency side</span>
+        <p class="seat-word"><em>Strategy.</em></p>
+        <p>As a Director of Strategy, I've led tech stack decisions, platform optimization, subscription, CRO, and lifecycle strategy across a roster of CPG brands.</p>
+      </div>
+    </div>
+    <p class="after">That's why I can get on a call with your founder and your platform's team in the same afternoon and translate in both directions.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap offer-grid">
+    <div class="offer-side">
+      <p class="eyebrow">The engagement</p>
+      <h2 class="display">How it <em>works.</em></h2>
+      <p>Two parts. We build the plan, then I keep it working all year. You keep your partners. I make sure they're all building toward the same thing.</p>
+    </div>
+
+    <div>
+      <div class="part">
+        <div class="part-head"><span class="eyebrow">Part one</span><span class="eyebrow">Three months</span></div>
+        <h3>Annual Strategy + Stack Review</h3>
+        <p class="part-intro">Sets your goals for the year, shows you what your stack is and isn't doing, and gets every partner briefed on the same plan.</p>
+        <ul class="items">
+          <li><strong>Annual growth strategy</strong><span>Clear goals and priorities, with the customer and business data behind them.</span></li>
+          <li><strong>Stack review</strong><span>Every platform you pay for: what it costs, what you use, where tools overlap, and what's missing. Includes a dollar figure for what to cut, consolidate, or renegotiate.</span></li>
+          <li><strong>Partner audit</strong><span>What each agency and platform team is working toward today, and where it drifts from what the business needs.</span></li>
+          <li><strong>Stakeholder interviews</strong><span>Your internal team, so the plan reflects how the business actually runs.</span></li>
+          <li><strong>Written partner briefs</strong><span>One for every agency and platform, tied directly to the plan.</span></li>
+          <li><strong>Alignment sessions</strong><span>Each partner hears the plan from me, asks questions, and adjusts their roadmap to match.</span></li>
+        </ul>
+        <div class="timeline">
+          <div class="t-step"><span class="eyebrow">Month 1</span><p>Kickoff, interviews, data access, platform and contract review</p></div>
+          <div class="t-step"><span class="eyebrow">Month 2</span><p>Strategy development, stack findings, and a review session with you</p></div>
+          <div class="t-step"><span class="eyebrow">Month 3</span><p>Final plan, partner briefs, and alignment sessions with each partner</p></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-head"><span class="eyebrow">Part two</span><span class="eyebrow">Quarterly</span></div>
+        <h3>Quarterly Partner Alignment</h3>
+        <p class="part-intro">Plans change during the year. Your partners should hear about it from someone who sees the whole picture.</p>
+        <ul class="items">
+          <li><strong>Plan review</strong><span>Measured against what actually happened, with adjustments to goals and priorities.</span></li>
+          <li><strong>Partner re-briefs</strong><span>Every agency and platform knows what changed and what to focus on next.</span></li>
+          <li><strong>A seat in partner QBRs</strong><span>Each partner's work held up against the plan.</span></li>
+          <li><strong>Decision review</strong><span>Any new tool, platform, or partner, before you sign.</span></li>
+          <li><strong>Ongoing access</strong><span>Between cycles, for questions, partner calls, and course corrections.</span></li>
+        </ul>
+        <p class="fine">Committed one quarter at a time. Annual planning runs in the fall, so next year's plan is set before the holiday rush instead of during it.</p>
+      </div>
+
+      <p class="fine" style="margin-top: 0;"><strong>Not included:</strong> campaign builds, platform implementation, or day-to-day channel management. Your partners do the building. I make sure they're building the right things.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners" style="padding-top: 0;">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom: 1.25rem;">Your partners</p>
+    <div class="partners-grid">
+      <p class="pull">I work alongside your agencies and platforms, <em>not instead of them.</em></p>
+      <div>
+        <p>Good partners do better work when they know what the business is aiming for, and most of them have never been told.</p>
+        <p>I'm part of the partner programs that get me to the right people on their teams quickly. <strong>I don't take referral fees or commissions from any vendor.</strong> Every platform recommendation is based on what's right for your brand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top: 0;">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow">Questions</p>
+      <h2 class="display">Before we <em>talk.</em></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Who is this right for?<span class="plus">+</span></summary>
+        <p>Ecommerce and CPG brands with a direct channel, usually somewhere between $10M and $50M in revenue. You have a lean team, six or more platforms and partners, and a nagging sense that everyone is busy but not necessarily moving the same direction. If your stack is two tools and one freelancer, you don't need me yet.</p>
+      </details>
+      <details>
+        <summary>Will you replace our agency or any of our partners?<span class="plus">+</span></summary>
+        <p>No. The goal is to get more out of the partners you already have. If the stack review shows a platform isn't earning its cost, I'll tell you, and we'll decide together what to do about it. That's a recommendation, not a sales pitch for someone else.</p>
+      </details>
+      <details>
+        <summary>Do you do any execution?<span class="plus">+</span></summary>
+        <p>No, and that's on purpose. Your partners are set up to execute. What they're missing is a shared plan and someone keeping it current. That's my job.</p>
+      </details>
+      <details>
+        <summary>How do you decide which platforms to recommend?<span class="plus">+</span></summary>
+        <p>Based on your goals, your team, and your budget. I don't take referral fees or commissions, so there's nothing pulling me toward one vendor over another. I'm in partner programs for access to platform teams, not for payouts.</p>
+      </details>
+      <details>
+        <summary>We're already partway through the year. Can we start now?<span class="plus">+</span></summary>
+        <p>Yes. The plan gets built from where you are today and covers the next four quarters. Most brands adjust their plan during the year anyway. Starting mid-year just means we start with adjustments.</p>
+      </details>
+      <details>
+        <summary>How is this priced?<span class="plus">+</span></summary>
+        <p>Part one is a fixed project fee. Part two is a quarterly retainer. Both are scoped to the size of your stack and your partner roster, so we'll talk numbers after a first conversation.</p>
+      </details>
+      <details>
+        <summary>What do you need from us to get started?<span class="plus">+</span></summary>
+        <p>Access to your key platforms and performance data, a list of your tools with what you're paying for each, introductions to your partner contacts, and an internal point person. You don't need to have it figured out. That's the work.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="talk" class="cta">
+  <div class="wrap">
+    <p class="eyebrow">Work with me</p>
+    <h2 class="display">Tell me what's in your stack. <em>I'll tell you where it's working against you.</em></h2>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfKzFtcJfKAxd-YyaSKWfgVSKc_DmCCwVEO3A_YEMKM99bSCg/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-light">Let's talk</a>
+    <p class="cta-sub">Fill out the form and I'll follow up with next steps.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" class="wordmark">Val <em>Geisler</em></a>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="https://www.linkedin.com/in/lovevalgeisler" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
